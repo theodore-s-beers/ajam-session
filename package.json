@@ -1,18 +1,18 @@
 {
-  "name": "moof",
+  "name": "ajam-session",
   "version": "0.1.0",
   "private": true,
-  "description": "",
   "license": "MIT",
   "author": "Theo Beers",
-  "main": "config.yml",
   "scripts": {
-    "deploy": "hugo && gh-pages -td public",
-    "prettify": "prettier --write .",
-    "test": "echo 'Error: no test specified' && exit 1"
+    "build": "hugo",
+    "deploy": "pnpm run build && gh-pages --dotfiles --dist public",
+    "dev": "hugo server",
+    "format": "oxfmt",
+    "test": "oxfmt --check && pnpm run build --renderToMemory"
   },
   "devDependencies": {
     "gh-pages": "^6.3.0",
-    "prettier": "^3.8.1"
+    "oxfmt": "^0.83.0"
   }
 }
